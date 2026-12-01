@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo, useRef } from "react";
-import { Menu, Printer } from "lucide-react";
+import { Menu, Printer, Plus } from "lucide-react";
 import { AppCtx } from "./contexto.js";
 import { PALETA, OCRE } from "./tema.js";
-import { Toast } from "./ui.jsx";
+import { Toast, Botao } from "./ui.jsx";
 import { pagarFatura } from "./lib/faturas.js";
 import { CATEGORIAS_DESPESA_PADRAO, CATEGORIAS_RECEITA_PADRAO } from "./lib/categorias.js";
 import { gerarParcelas } from "./lib/parcelas.js";
@@ -11,7 +11,7 @@ import { gerarRecorrentes } from "./lib/recorrentes.js";
 import { aprenderRegra } from "./lib/regras.js";
 import { genId, formatarMoeda } from "./lib/formato.js";
 import { CONTA_PADRAO_ID, migrarDadosAntigos } from "./lib/migracao.js";
-import { ITENS_MENU, Sidebar, BarraInferior } from "./componentes/Navegacao.jsx";
+import { Sidebar, BarraInferior, AbasDaSecao, SECOES, secaoDaPagina } from "./componentes/Navegacao.jsx";
 import { PainelDashboard } from "./telas/Dashboard.jsx";
 import { PainelLancamentos } from "./telas/Lancamentos.jsx";
 import { PainelCalendario } from "./telas/Calendario.jsx";
@@ -28,6 +28,7 @@ import { PainelBackup } from "./telas/Backup.jsx";
 import { EntradaRapida } from "./componentes/EntradaRapida.jsx";
 import { PainelConfiguracoes } from "./telas/Configuracoes.jsx";
 import PainelProjecao from "./telas/Projecao.jsx";
+import { PainelSimulador } from "./telas/Simulador.jsx";
 import Recomecar from "./componentes/Recomecar.jsx";
 
 export default function App() {
@@ -58,6 +59,7 @@ export default function App() {
   const [ultimoBackup, setUltimoBackupState] = useState(null);
   const [notificacoesAtivas, setNotificacoesAtivasState] = useState(false);
   const [pedidoNovoLanc, setPedidoNovoLanc] = useState(false);
+  const [ultimaAba, setUltimaAba] = useState({}); // seção -> última tela aberta nela
   const toastTimeoutRef = useRef(null);
   const lancamentosRef = useRef([]);
   const contasRef = useRef([]);
@@ -70,6 +72,8 @@ export default function App() {
   useEffect(() => { recorrentesRef.current = recorrentes; }, [recorrentes]);
   useEffect(() => { favoritosRef.current = favoritos; }, [favoritos]);
 
+  useEffect(() => { setUltimaAba((o) => ({ ...o, [secaoDaPagina(pagina).id]: pagina })); }, [pagina]);
+  const irParaSecao = (s) => setPagina(ultimaAba[s.id] || s.abas[0].id);
   const pedirNovoLancamento = () => { setPagina("lancamentos"); setPedidoNovoLanc(true); };
   const consumirPedidoNovoLanc = () => setPedidoNovoLanc(false);
 
@@ -544,11 +548,11 @@ export default function App() {
 
   const paginas = {
     dashboard: PainelDashboard, lancamentos: PainelLancamentos, calendario: PainelCalendario,
-    contas: PainelContas, cartoes: PainelCartoes, recorrentes: PainelRecorrentes, dividas: PainelDividas, investimentos: PainelInvestimentos, projecao: PainelProjecao, viagens: PainelViagens, estatisticas: PainelEstatisticas,
+    contas: PainelContas, cartoes: PainelCartoes, recorrentes: PainelRecorrentes, dividas: PainelDividas, investimentos: PainelInvestimentos, projecao: PainelProjecao, simulador: PainelSimulador, viagens: PainelViagens, estatisticas: PainelEstatisticas,
     metas: PainelMetas, favoritos: PainelFavoritos, backup: PainelBackup, config: PainelConfiguracoes,
   };
   const PaginaAtual = paginas[pagina] || PainelDashboard;
-  const tituloPagina = ITENS_MENU.find((i) => i.id === pagina)?.label || "Dashboard";
+  const tituloPagina = secaoDaPagina(pagina).label;
 
   return (
     <AppCtx.Provider value={valorCtx}>
@@ -574,6 +578,12 @@ export default function App() {
           }
           @media (max-width: 900px) { .toast { bottom: calc(92px + env(safe-area-inset-bottom)); } }
           @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+          .sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; align-self: flex-start; }
+          .abas { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid ${pal.borda}; margin: -6px 0 20px; scrollbar-width: none; }
+          .abas::-webkit-scrollbar { display: none; }
+          .aba { padding: 11px 14px; border: none; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; font-size: 14.5px; font-weight: 500; color: ${pal.textoSuave}; white-space: nowrap; cursor: pointer; }
+          .aba:hover { color: ${pal.texto}; }
+          .aba-ativa { color: ${pal.texto}; font-weight: 600; border-bottom-color: ${OCRE}; }
           .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; display: inline-block; }
           select, input, textarea, button { font-family: 'IBM Plex Sans', sans-serif; }
           .form-lancamento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -587,13 +597,18 @@ export default function App() {
           .cabecalho { padding-top: calc(18px + env(safe-area-inset-top)) !important; }
           .conteudo { max-width: 1080px; }
           .modal-corpo { max-height: 88vh; max-height: 88dvh; }
-          .dash-colunas > * { break-inside: avoid; }
-          .dash-colunas { padding-bottom: 4px; }
+          .sim-grade { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+          @media (min-width: 1000px) { .sim-grade { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 40px; align-items: start; } }
+          .dash-grade { display: flex; flex-direction: column; }
+          .dash-principal, .dash-lateral { display: contents; }
+          .eq-valor { font-size: clamp(14px, 4.3vw, 20px); }
           .cal-valor-curto { display: none; }
           /* telas largas: aproveita o espaço e põe os cartões do Dashboard em duas colunas */
           @media (min-width: 1200px) {
             .conteudo { max-width: 1320px; }
-            .dash-colunas { column-count: 2; column-gap: 16px; padding-bottom: 24px; }
+            .dash-grade { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
+            .dash-principal, .dash-lateral { display: block; }
+            .dash-lateral > section:first-child { margin-top: 0; }
             .inv-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-items: start; }
           }
           /* tablet e menor: o menu vira gaveta e a navegação vai para a barra de baixo */
@@ -603,7 +618,7 @@ export default function App() {
             .cabecalho { padding-left: 14px !important; padding-right: 14px !important; }
             .conteudo { padding: 16px 14px calc(96px + env(safe-area-inset-bottom)) !important; max-width: 980px; }
             .barra-inferior { display: flex !important; }
-            .sidebar { position: fixed; left: -220px; top: 0; bottom: 0; z-index: 50; transition: left .2s; box-shadow: 4px 0 14px rgba(0,0,0,0.15); }
+            .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; height: auto; z-index: 50; transition: left .2s; box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
             .sidebar-aberta { left: 0 !important; }
             .overlay-mobile { display: block !important; }
           }
@@ -642,26 +657,28 @@ export default function App() {
           }
         `}</style>
 
-        <Sidebar paginaAtiva={pagina} onNavegar={setPagina} aberta={sidebarAberta} onFechar={() => setSidebarAberta(false)} />
+        <Sidebar paginaAtiva={pagina} onSecao={irParaSecao} aberta={sidebarAberta} onFechar={() => setSidebarAberta(false)} />
 
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="cabecalho" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 24px", borderBottom: `1px solid ${pal.borda}`, flexWrap: "wrap", gap: 10 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <header className="cabecalho" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 24px", borderBottom: `1px solid ${pal.borda}`, gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
               <button className="botao-menu-mobile" aria-label="Abrir menu" onClick={() => setSidebarAberta(true)} style={{ border: "none", background: "none", color: pal.texto, cursor: "pointer", padding: 4 }}><Menu size={22} /></button>
-              <div className="titulo" style={{ fontSize: 19, fontWeight: 600 }}>{tituloPagina}</div>
+              <h1 className="titulo" style={{ fontSize: 24, margin: 0, color: pal.texto }}>{tituloPagina}</h1>
             </div>
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }} className="no-print">
-              <button className="so-desktop" onClick={() => window.print()} title="Imprimir ou salvar como PDF" style={{ display: "flex", alignItems: "center", gap: 6, background: "transparent", border: `1px solid ${pal.borda}`, color: pal.textoSuave, borderRadius: 8, padding: "8px 12px", fontSize: 13, cursor: "pointer" }}>
-                <Printer size={14} /> Imprimir / PDF
+            <div className="no-print so-desktop" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <button onClick={() => window.print()} title="Imprimir ou salvar como PDF" aria-label="Imprimir ou salvar como PDF" style={{ display: "flex", alignItems: "center", background: "transparent", border: `1px solid ${pal.borda}`, color: pal.textoSuave, borderRadius: 10, padding: "9px 11px", cursor: "pointer" }}>
+                <Printer size={16} />
               </button>
               <EntradaRapida />
+              <Botao onClick={pedirNovoLancamento}><Plus size={16} /> Novo lançamento</Botao>
             </div>
-          </div>
-          <div className="conteudo" style={{ padding: "20px 24px 60px" }} id="area-impressao">
+          </header>
+          <main className="conteudo" style={{ padding: "22px 24px 60px" }} id="area-impressao">
+            <AbasDaSecao paginaAtiva={pagina} onIr={setPagina} />
             <PaginaAtual />
-          </div>
+          </main>
         </div>
-        <BarraInferior paginaAtiva={pagina} onNavegar={setPagina} onNovo={pedirNovoLancamento} onMais={() => setSidebarAberta(true)} />
+        <BarraInferior paginaAtiva={pagina} onSecao={irParaSecao} onNovo={pedirNovoLancamento} />
         <Toast toast={toast} onFechar={() => { clearTimeout(toastTimeoutRef.current); setToast(null); }} />
       </div>
     </AppCtx.Provider>
