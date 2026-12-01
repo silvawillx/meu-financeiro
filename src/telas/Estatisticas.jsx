@@ -5,14 +5,15 @@ import { useApp } from "../contexto.js";
 import { VERDE, VERMELHO } from "../tema.js";
 import { Botao, Cartao, estiloInput } from "../ui.jsx";
 import { corCategoria } from "../lib/categorias.js";
-import { mesLabel } from "../lib/datas.js";
+import { mesLabel, addMeses } from "../lib/datas.js";
 import { formatarMoeda } from "../lib/formato.js";
 
 export function PainelEstatisticas() {
-  const { lancamentos, mesesDisponiveis, mesSelecionado, pal, categoriasDespesa } = useApp();
+  const { lancamentos, mesSelecionado, pal, categoriasDespesa } = useApp();
   const [anoRelatorio, setAnoRelatorio] = useState(new Date().getFullYear());
 
-  const ultimos6 = mesesDisponiveis.slice(0, 6).reverse();
+  // Os 6 meses que terminam no mês que você está vendo (e não os últimos com lançamento, que podem ser futuros).
+  const ultimos6 = [-5, -4, -3, -2, -1, 0].map((d) => addMeses(`${mesSelecionado}-01`, d).slice(0, 7));
   const comparativo = ultimos6.map((m) => {
     const gasto = lancamentos.filter((l) => l.data.slice(0, 7) === m && l.tipo === "despesa").reduce((s, l) => s + l.valor, 0);
     const receita = lancamentos.filter((l) => l.data.slice(0, 7) === m && l.tipo === "receita").reduce((s, l) => s + l.valor, 0);
@@ -74,6 +75,12 @@ export function PainelEstatisticas() {
     URL.revokeObjectURL(url);
   };
 
+  const estiloTooltip = {
+    contentStyle: { background: pal.cartao, border: `1px solid ${pal.borda}`, borderRadius: 10, fontSize: 13, color: pal.texto },
+    itemStyle: { color: pal.texto }, labelStyle: { color: pal.textoSuave },
+  };
+  const rotuloLegenda = (valor) => <span style={{ color: pal.texto }}>{valor}</span>;
+
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {variacao !== null && (
@@ -91,8 +98,8 @@ export function PainelEstatisticas() {
           <BarChart data={comparativo}>
             <XAxis dataKey="mes" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 10, fill: pal.textoSuave }} axisLine={false} tickLine={false} width={40} />
-            <Tooltip formatter={(v) => formatarMoeda(v)} />
-            <Legend wrapperStyle={{ fontSize: 11 }} />
+            <Tooltip formatter={(v) => formatarMoeda(v)} {...estiloTooltip} />
+            <Legend wrapperStyle={{ fontSize: 12 }} formatter={rotuloLegenda} />
             <Bar dataKey="Receita" fill={VERDE} radius={[4, 4, 0, 0]} barSize={16} />
             <Bar dataKey="Gasto" fill={VERMELHO} radius={[4, 4, 0, 0]} barSize={16} />
           </BarChart>
@@ -108,8 +115,8 @@ export function PainelEstatisticas() {
                 <Pie data={pizza} dataKey="valor" nameKey="nome" innerRadius={45} outerRadius={80} paddingAngle={2}>
                   {pizza.map((p, i) => <Cell key={i} fill={p.cor} />)}
                 </Pie>
-                <Tooltip formatter={(v) => formatarMoeda(v)} />
-                <Legend wrapperStyle={{ fontSize: 10 }} />
+                <Tooltip formatter={(v) => formatarMoeda(v)} {...estiloTooltip} />
+                <Legend wrapperStyle={{ fontSize: 12 }} formatter={rotuloLegenda} />
               </PieChart>
             </ResponsiveContainer>
           )}
@@ -120,7 +127,7 @@ export function PainelEstatisticas() {
             <LineChart data={comparativo}>
               <XAxis dataKey="mes" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 10, fill: pal.textoSuave }} axisLine={false} tickLine={false} width={40} />
-              <Tooltip formatter={(v) => formatarMoeda(v)} />
+              <Tooltip formatter={(v) => formatarMoeda(v)} {...estiloTooltip} />
               <Line type="monotone" dataKey="Gasto" stroke={VERMELHO} strokeWidth={2} dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
@@ -137,10 +144,11 @@ export function PainelEstatisticas() {
               data={dadosSankey}
               nodePadding={22}
               nodeWidth={10}
-              margin={{ left: 10, right: 120, top: 10, bottom: 10 }}
-              link={{ stroke: pal.borda, strokeOpacity: 0.5 }}
+              margin={{ left: 84, right: 110, top: 10, bottom: 10 }}
+              link={{ stroke: pal.borda, strokeOpacity: 0.55 }}
+              node={<NoSankey cor={pal.textoSuave} texto={pal.texto} />}
             >
-              <Tooltip formatter={(v) => formatarMoeda(v)} />
+              <Tooltip formatter={(v) => formatarMoeda(v)} {...estiloTooltip} />
             </Sankey>
           </ResponsiveContainer>
         </Cartao>
@@ -152,7 +160,7 @@ export function PainelEstatisticas() {
           <AreaChart data={saldoAcumulado}>
             <XAxis dataKey="mes" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fontSize: 10, fill: pal.textoSuave }} axisLine={false} tickLine={false} width={50} />
-            <Tooltip formatter={(v) => formatarMoeda(v)} />
+            <Tooltip formatter={(v) => formatarMoeda(v)} {...estiloTooltip} />
             <Area type="monotone" dataKey="Acumulado" stroke={VERDE} fill={`${VERDE}33`} strokeWidth={2} />
           </AreaChart>
         </ResponsiveContainer>
@@ -165,7 +173,7 @@ export function PainelEstatisticas() {
             <BarChart data={porAno}>
               <XAxis dataKey="ano" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 10, fill: pal.textoSuave }} axisLine={false} tickLine={false} width={40} />
-              <Tooltip formatter={(v) => formatarMoeda(v)} />
+              <Tooltip formatter={(v) => formatarMoeda(v)} {...estiloTooltip} />
               <Bar dataKey="valor" fill={pal.texto} radius={[4, 4, 0, 0]} barSize={30} />
             </BarChart>
           </ResponsiveContainer>
@@ -207,5 +215,18 @@ export function PainelEstatisticas() {
         )}
       </Cartao>
     </div>
+  );
+}
+
+// Nó do diagrama "pra onde foi cada real": barra fina na cor do tema e o nome ao lado.
+function NoSankey({ x, y, width, height, payload, containerWidth, cor, texto }) {
+  const aDireita = x > containerWidth / 2;
+  return (
+    <g>
+      <rect x={x} y={y} width={width} height={Math.max(height, 2)} rx={2} fill={cor} />
+      <text x={aDireita ? x + width + 8 : x - 8} y={y + height / 2} textAnchor={aDireita ? "start" : "end"} dominantBaseline="middle" fontSize={12} fill={texto}>
+        {payload?.name}
+      </text>
+    </g>
   );
 }

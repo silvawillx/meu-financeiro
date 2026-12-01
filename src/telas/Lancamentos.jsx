@@ -252,10 +252,14 @@ export function PainelLancamentos() {
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <input ref={inputCSVRef} type="file" accept=".csv" onChange={aoSelecionarCSV} style={{ display: "none" }} />
           <input ref={inputOFXRef} type="file" accept=".ofx" onChange={aoSelecionarOFX} style={{ display: "none" }} />
-          <Botao variante="secundario" onClick={() => inputCSVRef.current?.click()}><Upload size={14} /> Planilha (.csv)</Botao>
-          <Botao variante="secundario" onClick={() => inputOFXRef.current?.click()}><Upload size={14} /> Extrato (.ofx)</Botao>
-          <Botao variante="secundario" onClick={() => setColando({ texto: "" })}><ClipboardPaste size={14} /> Colar texto do banco</Botao>
-          <Botao onClick={() => { setEditando(null); setDuplicando(null); setFormSujo(false); setModalAberto(true); }}><Plus size={15} /> Novo lançamento</Botao>
+          <details className="menu-susp">
+            <summary className="menu-susp-botao"><Upload size={14} /> Importar</summary>
+            <div className="menu-susp-lista" role="menu">
+              <button role="menuitem" onClick={(e) => { e.currentTarget.closest("details").open = false; inputCSVRef.current?.click(); }}>Planilha (.csv)</button>
+              <button role="menuitem" onClick={(e) => { e.currentTarget.closest("details").open = false; inputOFXRef.current?.click(); }}>Extrato (.ofx)</button>
+              <button role="menuitem" onClick={(e) => { e.currentTarget.closest("details").open = false; setColando({ texto: "" }); }}>Colar texto do banco</button>
+            </div>
+          </details>
         </div>
       </div>
 

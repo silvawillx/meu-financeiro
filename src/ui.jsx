@@ -114,8 +114,8 @@ export function NavegadorMes({ compacto = false }) {
         <ChevronLeft size={18} />
       </button>
       <div style={{ minWidth: compacto ? 90 : 140, textAlign: "center" }}>
-        <div className="titulo" style={{ fontSize: compacto ? 14 : 17, fontWeight: 600, color: pal.texto, textTransform: "capitalize", lineHeight: 1.1 }}>
-          {mesLabelCompleto(mesSelecionado)}
+        <div className="titulo" style={{ fontSize: compacto ? 14 : 17, fontWeight: 600, color: pal.texto, lineHeight: 1.1 }}>
+          {(() => { const t = mesLabelCompleto(mesSelecionado); return t.charAt(0).toUpperCase() + t.slice(1); })()}
         </div>
         {!ehMesAtual && (
           <button onClick={() => setMesSelecionado(mesAtual())} style={{ fontSize: 10.5, color: cor, background: "none", border: "none", cursor: "pointer", padding: 0, textDecoration: "underline" }}>

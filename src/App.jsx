@@ -584,6 +584,13 @@ export default function App() {
           .aba { padding: 11px 14px; border: none; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; font-size: 14.5px; font-weight: 500; color: ${pal.textoSuave}; white-space: nowrap; cursor: pointer; }
           .aba:hover { color: ${pal.texto}; }
           .aba-ativa { color: ${pal.texto}; font-weight: 600; border-bottom-color: ${OCRE}; }
+          .menu-susp { position: relative; }
+          .menu-susp-botao { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 8px; border: 1px solid ${pal.borda}; background: transparent; color: ${pal.texto}; font-size: 14px; font-weight: 500; cursor: pointer; user-select: none; }
+          .menu-susp-botao::-webkit-details-marker { display: none; }
+          .menu-susp-botao:hover, .menu-susp[open] .menu-susp-botao { background: ${pal.borda}55; }
+          .menu-susp-lista { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 210px; padding: 6px; border-radius: 10px; border: 1px solid ${pal.borda}; background: ${pal.cartao}; box-shadow: 0 10px 28px rgba(14,42,53,.16); display: flex; flex-direction: column; }
+          .menu-susp-lista button { text-align: left; padding: 10px 12px; border: 0; border-radius: 7px; background: none; color: ${pal.texto}; font-size: 14px; cursor: pointer; }
+          .menu-susp-lista button:hover { background: ${pal.borda}55; }
           .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; display: inline-block; }
           select, input, textarea, button { font-family: 'IBM Plex Sans', sans-serif; }
           .form-lancamento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

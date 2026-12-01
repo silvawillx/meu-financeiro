@@ -5,9 +5,11 @@ Os dados ficam num banco na nuvem (Supabase) e só aparecem depois do login.
 
 ## O que ele faz
 
+- **Menu em 6 seções** (Início, Lançamentos, Dinheiro, Planejar, Análises, Ajustes), cada uma com abas; no celular, barra de baixo com botão +
 - **Lançamentos** por conta e por cartão (visão dobrável) ou em lista; recorrentes, parcelados, receitas por origem
 - **Contas** (saldo só com o que já aconteceu + previsto até o fim do mês) e **Cartões** de crédito/débito, com limite real e botão *Pagar fatura*
-- **Dashboard** com disponível para gastar, orçamento do mês e de onde veio o dinheiro
+- **Início** com a *régua do mês*: quanto você pode gastar hoje, quanto já passou do mês e o que pesa
+- **Simulador de compra** (Planejar): quanto uma compra pesa na renda, se vale a pena e a partir de que renda cabe com folga
 - **Projeção** dos próximos 6 meses, **Investimentos**, **Metas**, **Calendário**, **Estatísticas**
 - **Importar** CSV/OFX, **backup** em JSON e assistente para **recomeçar do zero**
 
@@ -77,7 +79,7 @@ npm test && npm run lint
 ```
 
 Regras de negócio novas devem entrar em `src/lib/` com teste, não dentro de telas ou componentes.
-Uma tela nova vira um arquivo em `src/telas/` e é registrada em `src/App.jsx` (mapa `paginas`) e no menu (`ITENS_MENU` em `src/componentes/Navegacao.jsx`).
+Uma tela nova vira um arquivo em `src/telas/` e é registrada em `src/App.jsx` (mapa `paginas`) e como aba de uma seção (`SECOES` em `src/componentes/Navegacao.jsx`).
 
 ## Dados de mercado (Investimentos)
 
