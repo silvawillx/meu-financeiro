@@ -78,3 +78,15 @@ npm test && npm run lint
 
 Regras de negócio novas devem entrar em `src/lib/` com teste, não dentro de telas ou componentes.
 Uma tela nova vira um arquivo em `src/telas/` e é registrada em `src/App.jsx` (mapa `paginas`) e no menu (`ITENS_MENU` em `src/componentes/Navegacao.jsx`).
+
+## Dados de mercado (Investimentos)
+
+As cotações vêm de uma função no Supabase, `cotacoes` (código em `supabase/functions/cotacoes/`), e não direto do navegador.
+Ela busca, no servidor: ações da B3 e dos EUA e o dólar (Yahoo Finance), e CDI, Selic e IPCA (Banco Central).
+Só atende quem está logado no app. Se uma fonte falhar, o app mantém os últimos valores e avisa.
+
+- Lógica de busca e leitura: `supabase/functions/cotacoes/mercado.js` (com testes).
+- Publicar de novo depois de mudar o código: `supabase functions deploy cotacoes --no-verify-jwt`
+  (a função confere o usuário por dentro, então o gateway não precisa conferir o JWT).
+- Opcional: definir o secret `BRAPI_TOKEN` no projeto para usar a brapi como primeira fonte das ações da B3.
+
