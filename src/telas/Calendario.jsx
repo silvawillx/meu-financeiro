@@ -3,7 +3,7 @@ import { useApp } from "../contexto.js";
 import { VERDE, VERMELHO } from "../tema.js";
 import { Modal, NavegadorMes } from "../ui.jsx";
 import { MESES_ABREV, DIAS_SEMANA, hojeISO, diasNoMes } from "../lib/datas.js";
-import { formatarMoeda } from "../lib/formato.js";
+import { formatarMoeda, formatarCompacto } from "../lib/formato.js";
 
 export function PainelCalendario() {
   const { lancamentos, mesSelecionado, pal, cor } = useApp();
@@ -39,7 +39,7 @@ export function PainelCalendario() {
         </div>
         <NavegadorMes />
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 6, marginBottom: 20 }}>
+      <div className="cal-grade" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 6, marginBottom: 20 }}>
         {DIAS_SEMANA.map((d) => <div key={d} style={{ fontSize: 11, color: pal.textoSuave, textAlign: "center", textTransform: "uppercase" }}>{d}</div>)}
         {celulas.map((d, i) => {
           if (d === null) return <div key={i} />;
@@ -48,7 +48,7 @@ export function PainelCalendario() {
           return (
             <div key={i} onClick={() => info && setDiaSelecionado(d)}
               style={{
-                aspectRatio: "1", borderRadius: 8, border: `1px solid ${ehHoje ? cor : pal.borda}`, padding: 6,
+                aspectRatio: "1", minWidth: 0, borderRadius: 8, border: `1px solid ${ehHoje ? cor : pal.borda}`, padding: 6,
                 cursor: info ? "pointer" : "default", background: ehHoje ? `${cor}14` : pal.cartao, display: "flex", flexDirection: "column", justifyContent: "space-between",
               }}>
               <div style={{
@@ -58,8 +58,9 @@ export function PainelCalendario() {
               }}>{d}</div>
               {info && (
                 <div>
-                  <div className="num-tab" style={{ fontSize: 10.5, color: VERMELHO, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{formatarMoeda(info.total)}</div>
-                  <div style={{ fontSize: 9.5, color: pal.textoSuave }}>{info.qtd} lanç.</div>
+                  <div className="num-tab cal-valor-cheio" style={{ fontSize: 10.5, color: VERMELHO, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{formatarMoeda(info.total)}</div>
+                  <div className="num-tab cal-valor-curto" style={{ fontSize: 10.5, color: VERMELHO, fontWeight: 700 }}>{formatarCompacto(info.total)}</div>
+                  <div className="cal-qtd" style={{ fontSize: 9.5, color: pal.textoSuave }}>{info.qtd} lanç.</div>
                 </div>
               )}
             </div>

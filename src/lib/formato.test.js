@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseValorStr, formatarMoeda, genId } from "./formato.js";
+import { parseValorStr, formatarMoeda, genId, formatarCompacto } from "./formato.js";
 
 describe("formato", () => {
   it("parseValorStr entende o formato brasileiro", () => {
@@ -32,5 +32,13 @@ describe("formato", () => {
     const a = genId("l"), b = genId("l");
     expect(a.startsWith("l-")).toBe(true);
     expect(a).not.toBe(b);
+  });
+  it("formatarCompacto encurta valores para telas pequenas", () => {
+    expect(formatarCompacto(320.4)).toBe("320");
+    expect(formatarCompacto(999.6)).toBe("1000");
+    expect(formatarCompacto(1000)).toBe("1k");
+    expect(formatarCompacto(1191.8)).toBe("1,2k");
+    expect(formatarCompacto(12500)).toBe("12,5k");
+    expect(formatarCompacto(undefined)).toBe("0");
   });
 });

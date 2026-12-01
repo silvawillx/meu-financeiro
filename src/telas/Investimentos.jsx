@@ -156,7 +156,7 @@ export function PainelInvestimentos() {
 
       {investimentos.length === 0 ? (
         <Cartao style={{ padding: 24, fontSize: 13, color: pal.textoSuave }}>Nenhum investimento cadastrado. Toque em "Novo" para adicionar ações, CDB ou sua caixinha.</Cartao>
-      ) : linhas.map(({ a, investido, atual, preco, semCotacao, semCDI, manual, estimado }) => {
+      ) : <div className="inv-lista">{linhas.map(({ a, investido, atual, preco, semCotacao, semCDI, manual, estimado }) => {
         const lucro = atual - investido;
         const tipo = TIPOS_INVEST.find((t) => t.id === a.tipo);
         const cartao = cartoes.find((c) => c.id === a.cartaoId);
@@ -192,7 +192,7 @@ export function PainelInvestimentos() {
             </div>
           </Cartao>
         );
-      })}
+      })}</div>}
 
       {modal && (
         <Modal titulo={modal.ativo ? "Editar investimento" : "Novo investimento"} onFechar={() => setModal(null)}>

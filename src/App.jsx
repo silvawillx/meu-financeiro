@@ -568,20 +568,55 @@ export default function App() {
           .grid-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
           .botao-menu-mobile, .barra-inferior { display: none; }
           .cabecalho { padding-top: calc(18px + env(safe-area-inset-top)) !important; }
-          @media (max-width: 760px) {
-            .grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-            .kpi-valor { font-size: 17px !important; }
+          .conteudo { max-width: 1080px; }
+          .modal-corpo { max-height: 88vh; max-height: 88dvh; }
+          .dash-colunas > * { break-inside: avoid; }
+          .dash-colunas { padding-bottom: 4px; }
+          .cal-valor-curto { display: none; }
+          /* telas largas: aproveita o espaço e põe os cartões do Dashboard em duas colunas */
+          @media (min-width: 1200px) {
+            .conteudo { max-width: 1320px; }
+            .dash-colunas { column-count: 2; column-gap: 16px; padding-bottom: 24px; }
+            .inv-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-items: start; }
+          }
+          /* tablet e menor: o menu vira gaveta e a navegação vai para a barra de baixo */
+          @media (max-width: 900px) {
             .botao-menu-mobile { display: flex !important; }
             .so-desktop { display: none !important; }
             .cabecalho { padding-left: 14px !important; padding-right: 14px !important; }
-            .conteudo { padding: 16px 14px calc(96px + env(safe-area-inset-bottom)) !important; }
+            .conteudo { padding: 16px 14px calc(96px + env(safe-area-inset-bottom)) !important; max-width: 980px; }
             .barra-inferior { display: flex !important; }
             .sidebar { position: fixed; left: -220px; top: 0; bottom: 0; z-index: 50; transition: left .2s; box-shadow: 4px 0 14px rgba(0,0,0,0.15); }
             .sidebar-aberta { left: 0 !important; }
             .overlay-mobile { display: block !important; }
+          }
+          @media (max-width: 1000px) {
+            .grid-kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+          }
+          @media (max-width: 700px) {
             .grid-responsiva { grid-template-columns: 1fr !important; }
             .form-lancamento { grid-template-columns: 1fr !important; }
             .form-lancamento .span-2 { grid-column: span 1 !important; }
+          }
+          @media (max-width: 480px) {
+            .kpi-valor { font-size: 17px !important; }
+          }
+          /* calendário: em tela estreita mostra só o valor curto (ex.: 1,2k) */
+          @media (max-width: 640px) {
+            .cal-grade { gap: 3px !important; }
+            .cal-valor-cheio, .cal-qtd { display: none !important; }
+            .cal-valor-curto { display: block; }
+          }
+          /* celular e tablet: campos com 16px evitam o zoom automático do iPhone ao tocar */
+          @media (max-width: 900px), (pointer: coarse) {
+            input:not([type=checkbox]):not([type=radio]):not([type=color]), select, textarea { font-size: 16px !important; }
+          }
+          /* telas de toque: alvos de pelo menos ~40px */
+          @media (pointer: coarse) {
+            #area-impressao button, .cabecalho button, .modal-corpo button { min-height: 40px; }
+            #area-impressao button:has(> svg:only-child), .modal-corpo button:has(> svg:only-child), .cabecalho button:has(> svg:only-child) { min-width: 40px; display: inline-flex; align-items: center; justify-content: center; }
+            input[type=checkbox], input[type=radio] { width: 20px; height: 20px; }
+            .barra-inferior button { min-height: 0; }
           }
           @media print {
             .sidebar, .no-print, .botao-menu-mobile, .barra-inferior { display: none !important; }
@@ -605,7 +640,7 @@ export default function App() {
               <EntradaRapida />
             </div>
           </div>
-          <div className="conteudo" style={{ padding: "20px 24px 60px", maxWidth: 1080 }} id="area-impressao">
+          <div className="conteudo" style={{ padding: "20px 24px 60px" }} id="area-impressao">
             <PaginaAtual />
           </div>
         </div>

@@ -95,6 +95,7 @@ export function PainelDashboard() {
         <CardMetrica icone={Target} label="Economia" valor={`${economiaPct.toFixed(0)}%`} cor={economiaPct >= 0 ? VERDE : VERMELHO} />
       </div>
 
+      <div className="dash-colunas">
       {mesSelecionado === mesAtual() && (
         <Cartao style={{ padding: 16, marginBottom: 20 }}>
           <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: 6 }}>Disponível para gastar até o fim do mês</div>
@@ -165,6 +166,8 @@ export function PainelDashboard() {
           </div>
         </Cartao>
       )}
+      </div>
+
       <div className="grid-kpi" style={{ marginBottom: 24 }}>
         <CardMetrica icone={BarChart3} label="Média/dia" valor={formatarMoeda(mediaDia)} cor={cor} />
         <CardMetrica icone={Calendar} label="Dias restantes" valor={ehMesAtual ? diasRestantes : "—"} cor={cor} sub={ehMesAtual ? "no mês" : "mês encerrado"} />

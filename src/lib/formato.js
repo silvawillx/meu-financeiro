@@ -22,3 +22,10 @@ export function parseValorStr(s) {
   const v = parseFloat(t);
   return isNaN(v) ? null : v;
 }
+
+// Valor curto para espaços apertados: 320 -> "320", 1191,8 -> "1,2k", 12500 -> "12,5k".
+export const formatarCompacto = (v) => {
+  const n = Math.abs(v || 0);
+  if (n < 1000) return String(Math.round(n));
+  return `${(n / 1000).toFixed(1).replace(".", ",").replace(",0", "")}k`;
+};
