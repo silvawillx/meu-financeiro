@@ -59,7 +59,7 @@ export function PainelRecorrentes() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 14 }}>
-        <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Recorrentes (despesas e receitas)</div>
+        <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Recorrentes (despesas e receitas)</div>
         <Botao onClick={abrirNovo}><Plus size={15} /> Nova recorrente</Botao>
       </div>
       <div style={{ fontSize: 12.5, color: pal.textoSuave, marginBottom: 14 }}>
@@ -68,10 +68,10 @@ export function PainelRecorrentes() {
 
       {sugestoes.length > 0 && (
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: "#C98A3A", textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>Parece uma assinatura — quer automatizar?</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: "#A35F00", marginBottom: 8 }}>Parece uma assinatura — quer automatizar?</div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 12 }}>
             {sugestoes.map((s) => (
-              <Cartao key={s.chave} style={{ padding: 14, border: "1px solid #C98A3A55" }}>
+              <Cartao key={s.chave} style={{ padding: 14, border: "1px solid #A35F0055" }}>
                 <div style={{ fontSize: 13.5, fontWeight: 600, color: pal.texto }}>{s.descricao}</div>
                 <div style={{ fontSize: 11.5, color: pal.textoSuave, marginBottom: 10 }}>
                   Apareceu em {s.qtdMeses} meses seguidos, ~{formatarMoeda(s.valorMedio)}, sempre perto do dia {s.diaComum}

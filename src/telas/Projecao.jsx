@@ -27,7 +27,7 @@ export default function PainelProjecao() {
       </div>
 
       {r.primeiroNegativo ? (
-        <div style={{ display: "flex", gap: 10, alignItems: "flex-start", background: "#B4552F14", border: "1px solid #B4552F55", borderRadius: 10, padding: "12px 14px", marginBottom: 14 }}>
+        <div style={{ display: "flex", gap: 10, alignItems: "flex-start", background: "#C2412D14", border: "1px solid #C2412D55", borderRadius: 10, padding: "12px 14px", marginBottom: 14 }}>
           <AlertTriangle size={18} color={VERMELHO} style={{ flexShrink: 0, marginTop: 1 }} />
           <div style={{ fontSize: 13.5, color: pal.texto }}>
             Em <strong>{mesLabelCompleto(r.primeiroNegativo.mes)}</strong> o saldo previsto fica negativo
@@ -39,7 +39,7 @@ export default function PainelProjecao() {
       )}
 
       <Cartao style={{ padding: 14, marginBottom: 14 }}>
-        <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: 6 }}>Saldo previsto no fim de cada mês</div>
+        <div style={{ fontSize: 12, color: pal.textoSuave, marginBottom: 6 }}>Saldo previsto no fim de cada mês</div>
         <ResponsiveContainer width="100%" height={170}>
           <BarChart data={dados} margin={{ top: 8, right: 4, left: 4, bottom: 0 }}>
             <XAxis dataKey="rotulo" tick={{ fontSize: 11, fill: pal.textoSuave }} axisLine={false} tickLine={false} />

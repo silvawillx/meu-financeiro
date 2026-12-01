@@ -34,13 +34,13 @@ export function PainelCalendario() {
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18, flexWrap: "wrap", gap: 10 }}>
         <div>
-          <div style={{ fontSize: 11.5, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em" }}>Total gasto no mês</div>
+          <div style={{ fontSize: 11.5, color: pal.textoSuave }}>Total gasto no mês</div>
           <div className="num-tab" style={{ fontSize: 22, fontWeight: 600, color: pal.texto }}>{formatarMoeda(totalMesCalendario)}</div>
         </div>
         <NavegadorMes />
       </div>
       <div className="cal-grade" style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 6, marginBottom: 20 }}>
-        {DIAS_SEMANA.map((d) => <div key={d} style={{ fontSize: 11, color: pal.textoSuave, textAlign: "center", textTransform: "uppercase" }}>{d}</div>)}
+        {DIAS_SEMANA.map((d) => <div key={d} style={{ fontSize: 11, color: pal.textoSuave, textAlign: "center" }}>{d}</div>)}
         {celulas.map((d, i) => {
           if (d === null) return <div key={i} />;
           const info = porDia[d];

@@ -55,7 +55,7 @@ export function PainelCartoes() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 14 }}>
-        <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Seus cartões</div>
+        <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Seus cartões</div>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
           <NavegadorMes compacto />
           <Botao onClick={abrirNovo}><Plus size={15} /> Novo cartão</Botao>
@@ -96,7 +96,7 @@ export function PainelCartoes() {
                 {(() => {
                   const garantias = investimentos.filter((a) => a.cartaoId === c.id && a.limiteGarantido > 0);
                   const total = garantias.reduce((s, a) => s + a.limiteGarantido, 0);
-                  return total > 0 ? <div style={{ color: "#C98A3A", marginBottom: 2 }}>{formatarMoeda(total)} do limite é garantido por {garantias.map((a) => a.nome).join(", ")}</div> : null;
+                  return total > 0 ? <div style={{ color: "#A35F00", marginBottom: 2 }}>{formatarMoeda(total)} do limite é garantido por {garantias.map((a) => a.nome).join(", ")}</div> : null;
                 })()}
                 {pct.toFixed(0)}% do limite comprometido{lim.estourou ? " — passou do limite" : ""}{ciclo ? ` · fatura de ${new Date(ciclo.inicio + "T00:00:00").toLocaleDateString("pt-BR")} a ${new Date(ciclo.fim + "T00:00:00").toLocaleDateString("pt-BR")}` : " (defina o dia de fechamento para calcular a fatura real)"}
               </div>
@@ -230,7 +230,7 @@ export function FaturaCartao({ cartao, onFechar }) {
 
   return (
     <Modal titulo={`Fatura — ${cartao.nome}`} onFechar={onFechar} largura={540}>
-      <div style={{ fontSize: 11, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 6 }}>Histórico de faturas (6 meses)</div>
+      <div style={{ fontSize: 11, color: pal.textoSuave, marginBottom: 6 }}>Histórico de faturas (6 meses)</div>
       <ResponsiveContainer width="100%" height={120}>
         <BarChart data={historicoFaturas}>
           <XAxis dataKey="mes" tick={{ fontSize: 10, fill: pal.textoSuave }} axisLine={false} tickLine={false} />
@@ -240,7 +240,7 @@ export function FaturaCartao({ cartao, onFechar }) {
         </BarChart>
       </ResponsiveContainer>
 
-      <div style={{ fontSize: 11, color: pal.textoSuave, textTransform: "uppercase", margin: "16px 0 6px" }}>
+      <div style={{ fontSize: 11, color: pal.textoSuave, margin: "16px 0 6px" }}>
         Fatura atual{itensCicloAtual.ciclo ? ` (${new Date(itensCicloAtual.ciclo.inicio + "T00:00:00").toLocaleDateString("pt-BR")} a ${new Date(itensCicloAtual.ciclo.fim + "T00:00:00").toLocaleDateString("pt-BR")})` : ""}
       </div>
       {itensCicloAtual.lista.length === 0 ? (
@@ -258,7 +258,7 @@ export function FaturaCartao({ cartao, onFechar }) {
 
       {parcelamentosFuturos.length > 0 && (
         <>
-          <div style={{ fontSize: 11, color: pal.textoSuave, textTransform: "uppercase", margin: "16px 0 6px" }}>
+          <div style={{ fontSize: 11, color: pal.textoSuave, margin: "16px 0 6px" }}>
             Parcelamentos futuros neste cartão — total restante: <strong className="num-tab" style={{ color: pal.texto }}>{formatarMoeda(totalParcelamentosFuturos)}</strong>
           </div>
           {parcelamentosFuturos.map((g, i) => (

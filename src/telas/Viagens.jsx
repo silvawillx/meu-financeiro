@@ -35,7 +35,7 @@ export function PainelViagens() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6 }}>
-        <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Viagens</div>
+        <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Viagens</div>
         <Botao onClick={abrirNovo}><Plus size={15} /> Nova viagem</Botao>
       </div>
       <div style={{ fontSize: 12.5, color: pal.textoSuave, marginBottom: 18 }}>

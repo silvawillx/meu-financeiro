@@ -344,7 +344,7 @@ export function PainelLancamentos() {
                 {l.anexo && <Paperclip size={13} color={pal.textoSuave} style={{ cursor: "pointer" }} onClick={() => window.open(l.anexo, "_blank")} />}
                 {l.escopo === "negocio" && <span className="badge" style={{ background: "#2F5D8A22", color: "#2F5D8A" }}>Negócio</span>}
                 {l.status && l.status !== "-" && (
-                  <span className="badge" style={{ background: l.status === "Pago" ? "#3E6F5C22" : "#C98A3A22", color: l.status === "Pago" ? VERDE : "#C98A3A" }}>{rotuloStatus(l.status, l.tipo)}</span>
+                  <span className="badge" style={{ background: l.status === "Pago" ? "#17795A22" : "#A35F0022", color: l.status === "Pago" ? VERDE : "#A35F00" }}>{rotuloStatus(l.status, l.tipo)}</span>
                 )}
                 <div className="num-tab" style={{ fontSize: 14, fontWeight: 600, color: l.tipo === "receita" ? VERDE : pal.texto, width: 92, textAlign: "right" }}>
                   {l.tipo === "receita" ? "+" : ""}{formatarMoeda(l.valor)}
@@ -439,7 +439,7 @@ export function PainelLancamentos() {
                         {todasCategorias(it.tipo, categoriasDespesa, categoriasReceita).map((c) => <option key={c.nome} value={c.nome}>{c.nome}</option>)}
                       </select>
                     </div>
-                    {possivelDuplicata && <div style={{ fontSize: 10.5, color: "#C98A3A", marginTop: 3 }}>⚠ possível duplicata — já existe algo parecido</div>}
+                    {possivelDuplicata && <div style={{ fontSize: 10.5, color: "#A35F00", marginTop: 3 }}>⚠ possível duplicata — já existe algo parecido</div>}
                   </div>
                 </div>
               );

@@ -86,7 +86,7 @@ export function PainelEstatisticas() {
       )}
 
       <Cartao style={{ padding: 18 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 10 }}>Receita x Despesa por mês</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Receita x Despesa por mês</div>
         <ResponsiveContainer width="100%" height={240}>
           <BarChart data={comparativo}>
             <XAxis dataKey="mes" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
@@ -101,7 +101,7 @@ export function PainelEstatisticas() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }} className="grid-responsiva">
         <Cartao style={{ padding: 18 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 10 }}>Categorias — {mesLabel(mesSelecionado)}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Categorias — {mesLabel(mesSelecionado)}</div>
           {pizza.length === 0 ? <div style={{ fontSize: 13, color: pal.textoSuave }}>Sem dados.</div> : (
             <ResponsiveContainer width="100%" height={220}>
               <PieChart>
@@ -115,7 +115,7 @@ export function PainelEstatisticas() {
           )}
         </Cartao>
         <Cartao style={{ padding: 18 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 10 }}>Evolução dos gastos</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Evolução dos gastos</div>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={comparativo}>
               <XAxis dataKey="mes" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
@@ -129,7 +129,7 @@ export function PainelEstatisticas() {
 
       {dadosSankey && (
         <Cartao style={{ padding: 18 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 10 }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>
             Pra onde foi cada real — {mesLabel(mesSelecionado)}
           </div>
           <ResponsiveContainer width="100%" height={Math.max(240, dadosSankey.nodes.length * 32)}>
@@ -147,7 +147,7 @@ export function PainelEstatisticas() {
       )}
 
       <Cartao style={{ padding: 18 }}>
-        <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 10 }}>Saldo acumulado</div>
+        <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Saldo acumulado</div>
         <ResponsiveContainer width="100%" height={200}>
           <AreaChart data={saldoAcumulado}>
             <XAxis dataKey="mes" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
@@ -160,7 +160,7 @@ export function PainelEstatisticas() {
 
       {porAno.length > 1 && (
         <Cartao style={{ padding: 18 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 10 }}>Comparação anual</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Comparação anual</div>
           <ResponsiveContainer width="100%" height={180}>
             <BarChart data={porAno}>
               <XAxis dataKey="ano" tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
@@ -174,7 +174,7 @@ export function PainelEstatisticas() {
 
       <Cartao style={{ padding: 18 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, flexWrap: "wrap", gap: 8 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase" }}>Relatório anual (Imposto de Renda)</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave }}>Relatório anual (Imposto de Renda)</div>
           <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
             <select value={anoRelatorio} onChange={(e) => setAnoRelatorio(e.target.value)} style={{ ...estiloInput(pal), padding: "6px 8px", fontSize: 12.5 }}>
               {anosDisponiveis.map((a) => <option key={a} value={a}>{a}</option>)}

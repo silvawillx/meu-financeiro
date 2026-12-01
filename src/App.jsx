@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { Menu, Printer } from "lucide-react";
 import { AppCtx } from "./contexto.js";
-import { PALETA } from "./tema.js";
+import { PALETA, OCRE } from "./tema.js";
 import { Toast } from "./ui.jsx";
 import { pagarFatura } from "./lib/faturas.js";
 import { CATEGORIAS_DESPESA_PADRAO, CATEGORIAS_RECEITA_PADRAO } from "./lib/categorias.js";
@@ -50,7 +50,7 @@ export default function App() {
   const historicoRef = useRef([]);
   useEffect(() => { historicoRef.current = historico; }, [historico]);
   const [tema, setTemaState] = useState("claro");
-  const [cor, setCorState] = useState("#1B2A4A");
+  const [cor, setCorState] = useState("#0E2A35");
   const [pagina, setPagina] = useState("dashboard");
   const [mesSelecionado, setMesSelecionado] = useState(mesAtual());
   const [toast, setToast] = useState(null);
@@ -118,7 +118,7 @@ export default function App() {
       const mts = (await ler("metas")) || {};
       const fav = (await ler("favoritos")) || [];
       const rec = (await ler("recorrentes")) || [];
-      const cfg = (await ler("config")) || { tema: "claro", cor: "#1B2A4A" };
+      const cfg = (await ler("config")) || { tema: "claro", cor: "#0E2A35" };
       let catDesp = await ler("categoriasDespesa");
       let catRec = await ler("categoriasReceita");
       if (catDesp === null) { catDesp = CATEGORIAS_DESPESA_PADRAO; await window.storage.set("categoriasDespesa", JSON.stringify(catDesp), false); }
@@ -158,7 +158,7 @@ export default function App() {
       setCategoriasDespesaState(catDesp);
       setCategoriasReceitaState(catRec);
       setTemaState(cfg.tema || "claro");
-      setCorState(cfg.cor || "#1B2A4A");
+      setCorState(!cfg.cor || cfg.cor === "#1B2A4A" ? "#0E2A35" : cfg.cor); // o azul-marinho antigo vira o petróleo novo
       setNotificacoesAtivasState(!!cfg.notificacoesAtivas);
       const ub = await ler("ultimoBackup");
       setUltimoBackupState(ub);
@@ -450,7 +450,7 @@ export default function App() {
     if (manter.contasCartoes) {
       salvar("contas", contas.map((c) => (saldos[c.id] !== undefined ? { ...c, saldoInicial: saldos[c.id] } : c)), setContasState);
     } else {
-      salvar("contas", [{ id: CONTA_PADRAO_ID, nome: "Conta principal", tipo: "conta", saldoInicial: 0, cor: "#1B2A4A", padrao: true }], setContasState);
+      salvar("contas", [{ id: CONTA_PADRAO_ID, nome: "Conta principal", tipo: "conta", saldoInicial: 0, cor: "#0E2A35", padrao: true }], setContasState);
       salvar("cartoes", [], setCartoesState);
     }
     if (!manter.metas) { salvar("metasEconomia", [], setMetasEconomiaState); salvar("investimentos", [], setInvestimentosState); }
@@ -530,7 +530,7 @@ export default function App() {
     historico,
     viagens, adicionarViagem, editarViagem, excluirViagem,
     tema, setTema,
-    cor, setCor,
+    cor: tema === "escuro" && cor === "#0E2A35" ? "#2F7F98" : cor, setCor,
     pal, mostrarToast, setPagina,
     pedidoNovoLanc, consumirPedidoNovoLanc,
     pagarFaturaCartao, recomecarDoZero,
@@ -539,7 +539,7 @@ export default function App() {
   };
 
   if (!pronto) {
-    return <div style={{ padding: 40, fontFamily: "Inter, sans-serif", color: "#6B6459" }}>Carregando seu financeiro...</div>;
+    return <div style={{ padding: 40, fontFamily: "IBM Plex Sans, sans-serif", color: "#53646D" }}>Carregando seu financeiro...</div>;
   }
 
   const paginas = {
@@ -552,13 +552,30 @@ export default function App() {
 
   return (
     <AppCtx.Provider value={valorCtx}>
-      <div style={{ background: pal.fundo, minHeight: "100%", color: pal.texto, fontFamily: "'Inter', sans-serif", display: "flex" }}>
+      <div style={{ background: pal.fundo, minHeight: "100%", color: pal.texto, fontFamily: "'IBM Plex Sans', sans-serif", display: "flex" }}>
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-          .num-tab { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-          .titulo-serif { font-family: 'Fraunces', serif; }
+          @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+          /* números: mesma família do texto, com algarismos de largura igual para alinhar colunas */
+          .num-tab { font-family: 'IBM Plex Sans', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+          .titulo { font-family: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+          :focus-visible { outline: 2px solid ${OCRE}; outline-offset: 2px; }
+          button { transition: background-color .15s, border-color .15s, color .15s, transform .1s; }
+          .btn-primario:hover { filter: brightness(1.12); }
+          .btn-primario:active, .btn-secundario:active { transform: scale(0.98); }
+          .btn-secundario:hover, .btn-fantasma:hover { background: ${pal.bordaSuave} !important; }
+          .modal-fundo { position: fixed; inset: 0; background: rgba(8, 20, 26, 0.5); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+          .modal-corpo { animation: abre .18s ease-out; }
+          @keyframes abre { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+          .toast { bottom: 20px; }
+          @media (max-width: 700px) {
+            .modal-fundo { align-items: flex-end; padding: 0; }
+            .modal-corpo { border-radius: 20px 20px 0 0 !important; max-height: 92vh; max-height: 92dvh; padding-bottom: calc(22px + env(safe-area-inset-bottom)) !important; animation-name: sobe; }
+            @keyframes sobe { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+          }
+          @media (max-width: 900px) { .toast { bottom: calc(92px + env(safe-area-inset-bottom)); } }
+          @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
           .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; display: inline-block; }
-          select, input, textarea, button { font-family: 'Inter', sans-serif; }
+          select, input, textarea, button { font-family: 'IBM Plex Sans', sans-serif; }
           .form-lancamento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
           .form-lancamento .span-2 { grid-column: span 2; }
           ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -631,7 +648,7 @@ export default function App() {
           <div className="cabecalho" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 24px", borderBottom: `1px solid ${pal.borda}`, flexWrap: "wrap", gap: 10 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <button className="botao-menu-mobile" aria-label="Abrir menu" onClick={() => setSidebarAberta(true)} style={{ border: "none", background: "none", color: pal.texto, cursor: "pointer", padding: 4 }}><Menu size={22} /></button>
-              <div className="titulo-serif" style={{ fontSize: 19, fontWeight: 600 }}>{tituloPagina}</div>
+              <div className="titulo" style={{ fontSize: 19, fontWeight: 600 }}>{tituloPagina}</div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: 8 }} className="no-print">
               <button className="so-desktop" onClick={() => window.print()} title="Imprimir ou salvar como PDF" style={{ display: "flex", alignItems: "center", gap: 6, background: "transparent", border: `1px solid ${pal.borda}`, color: pal.textoSuave, borderRadius: 8, padding: "8px 12px", fontSize: 13, cursor: "pointer" }}>

@@ -130,7 +130,7 @@ export function PainelInvestimentos() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
-        <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Seus investimentos</div>
+        <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Seus investimentos</div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Botao variante="secundario" onClick={() => atualizar(false)}><RefreshCw size={14} className={carregando ? "girando" : ""} /> {carregando ? "Atualizando..." : "Atualizar"}</Botao>
           <Botao variante="fantasma" onClick={() => { setMk({ cdiAnual: mercado?.cdiAnual ?? "" }); setMercadoAberto(true); }}>Mercado</Botao>
@@ -142,12 +142,12 @@ export function PainelInvestimentos() {
         <CardMetrica icone={Wallet} label="Patrimônio" valor={formatarMoeda(totalAtual)} cor={cor} sub={Math.abs(deltaDia) >= 0.005 ? `hoje ${deltaDia > 0 ? "+" : "−"}${formatarMoeda(Math.abs(deltaDia))}` : undefined} />
         <CardMetrica icone={Banknote} label="Investido" valor={formatarMoeda(totalInvestido)} cor={cor} />
         <CardMetrica icone={rendimento >= 0 ? ArrowUp : ArrowDown} label="Rendimento" valor={formatarMoeda(rendimento)} cor={rendimento >= 0 ? VERDE : VERMELHO} sub={`${rendPct.toFixed(1)}%`} />
-        <CardMetrica icone={CreditCard} label="Garante limite" valor={formatarMoeda(totalGarantia)} cor="#C98A3A" sub="nos cartões" />
+        <CardMetrica icone={CreditCard} label="Garante limite" valor={formatarMoeda(totalGarantia)} cor="#A35F00" sub="nos cartões" />
       </div>
 
       {porTipo.length > 0 && (
         <Cartao style={{ padding: 16, marginBottom: 16 }}>
-          <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: 10 }}>Distribuição</div>
+          <div style={{ fontSize: 12, color: pal.textoSuave, marginBottom: 10 }}>Distribuição</div>
           <div style={{ display: "flex", height: 10, borderRadius: 6, overflow: "hidden", background: pal.borda, marginBottom: 10 }}>
             {porTipo.map((t) => <div key={t.id} title={t.nome} style={{ width: `${(t.valor / totalAtual) * 100}%`, background: t.cor }} />)}
           </div>

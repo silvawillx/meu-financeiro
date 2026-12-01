@@ -77,11 +77,11 @@ export function PainelDashboard() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18, flexWrap: "wrap", gap: 10 }}>
-        <div className="titulo-serif" style={{ fontSize: 15, color: pal.textoSuave }}>Você está vendo:</div>
+        <div className="titulo" style={{ fontSize: 15, color: pal.textoSuave }}>Você está vendo:</div>
         <NavegadorMes />
       </div>
       {vencidos.length > 0 && (
-        <div onClick={() => setPagina("lancamentos")} style={{ display: "flex", alignItems: "center", gap: 10, background: "#B4552F1A", border: `1px solid ${VERMELHO}55`, borderRadius: 10, padding: "12px 16px", marginBottom: 18, cursor: "pointer" }}>
+        <div onClick={() => setPagina("lancamentos")} style={{ display: "flex", alignItems: "center", gap: 10, background: "#C2412D1A", border: `1px solid ${VERMELHO}55`, borderRadius: 10, padding: "12px 16px", marginBottom: 18, cursor: "pointer" }}>
           <AlertTriangle size={17} color={VERMELHO} style={{ flexShrink: 0 }} />
           <div style={{ fontSize: 13.5, color: pal.texto }}>
             <strong>{vencidos.length}</strong> lançamento{vencidos.length > 1 ? "s" : ""} marcado{vencidos.length > 1 ? "s" : ""} como <strong>"A pagar"</strong> já {vencidos.length > 1 ? "venceram" : "venceu"} — total de <strong className="num-tab">{formatarMoeda(vencidos.reduce((s, l) => s + l.valor, 0))}</strong>. Toque pra ver.
@@ -98,7 +98,7 @@ export function PainelDashboard() {
       <div className="dash-colunas">
       {mesSelecionado === mesAtual() && (
         <Cartao style={{ padding: 16, marginBottom: 20 }}>
-          <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: 6 }}>Disponível para gastar até o fim do mês</div>
+          <div style={{ fontSize: 12, color: pal.textoSuave, marginBottom: 6 }}>Disponível para gastar até o fim do mês</div>
           <div className="num-tab" style={{ fontSize: 26, fontWeight: 600, color: disp.disponivel >= 0 ? VERDE : VERMELHO }}>{formatarMoeda(disp.disponivel)}</div>
           <div style={{ fontSize: 12.5, color: pal.textoSuave, marginTop: 2, marginBottom: 10 }}>
             {disp.disponivel > 0 ? `≈ ${formatarMoeda(disp.porDia)} por dia, contando hoje (${disp.diasRestantes} dias)` : disp.disponivel < 0 ? "Faltam recursos para cobrir o que vence neste mês" : "Nada sobrando além da reserva e das contas do mês"}
@@ -113,7 +113,7 @@ export function PainelDashboard() {
 
       {receitaClassificada > 0 && (
         <Cartao style={{ padding: 16, marginBottom: 20 }}>
-          <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: 10 }}>De onde veio o dinheiro</div>
+          <div style={{ fontSize: 12, color: pal.textoSuave, marginBottom: 10 }}>De onde veio o dinheiro</div>
           <div style={{ display: "flex", height: 10, borderRadius: 6, overflow: "hidden", background: pal.borda, marginBottom: 12 }}>
             {porOrigem.filter((o) => o.valor > 0).map((o) => <div key={o.id} title={o.nome} style={{ width: `${(o.valor / receitaClassificada) * 100}%`, background: o.cor }} />)}
           </div>
@@ -135,9 +135,9 @@ export function PainelDashboard() {
       {statusOrcamento.length > 0 && (
         <Cartao style={{ padding: 16, marginBottom: 20, cursor: "pointer" }}>
           <div onClick={() => setPagina("metas")}>
-            <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em", marginBottom: 10 }}>Orçamento do mês</div>
+            <div style={{ fontSize: 12, color: pal.textoSuave, marginBottom: 10 }}>Orçamento do mês</div>
             {statusOrcamento.map((m) => {
-              const cor100 = m.pct >= 100 ? VERMELHO : m.pct >= 80 ? "#C98A3A" : VERDE;
+              const cor100 = m.pct >= 100 ? VERMELHO : m.pct >= 80 ? "#A35F00" : VERDE;
               return (
                 <div key={m.cat} style={{ marginBottom: 10 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12.5, marginBottom: 4, gap: 8 }}>
@@ -177,7 +177,7 @@ export function PainelDashboard() {
 
       <Cartao style={{ padding: 18, marginBottom: 20 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10, flexWrap: "wrap", gap: 8 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.04em" }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave }}>
             Renda em {mesLabel(mesSelecionado)} — de onde entrou dinheiro
           </div>
           <Botao onClick={() => setModalRendaAberto(true)} style={{ padding: "7px 12px" }}><Plus size={14} /> Registrar renda</Botao>
@@ -193,7 +193,7 @@ export function PainelDashboard() {
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 {r.status && r.status !== "-" && (
-                  <span className="badge" style={{ background: r.status === "Pago" ? "#3E6F5C22" : "#C98A3A22", color: r.status === "Pago" ? VERDE : "#C98A3A" }}>{rotuloStatus(r.status, r.tipo)}</span>
+                  <span className="badge" style={{ background: r.status === "Pago" ? "#17795A22" : "#A35F0022", color: r.status === "Pago" ? VERDE : "#A35F00" }}>{rotuloStatus(r.status, r.tipo)}</span>
                 )}
                 <div className="num-tab" style={{ fontSize: 14, fontWeight: 600, color: VERDE }}>+{formatarMoeda(r.valor)}</div>
               </div>
@@ -218,7 +218,7 @@ export function PainelDashboard() {
 
       <div style={{ display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 16 }} className="grid-responsiva">
         <Cartao style={{ padding: 18 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 10 }}>Timeline recente</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Timeline recente</div>
           {timeline.length === 0 && <div style={{ fontSize: 13, color: pal.textoSuave }}>Nenhum lançamento ainda.</div>}
           {timeline.map((l) => (
             <div key={l.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderTop: `1px solid ${pal.bordaSuave}` }}>
@@ -233,7 +233,7 @@ export function PainelDashboard() {
           ))}
         </Cartao>
         <Cartao style={{ padding: 18 }}>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 10 }}>Por categoria</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 10 }}>Por categoria</div>
           {porCategoria.length === 0 && <div style={{ fontSize: 13, color: pal.textoSuave }}>Sem despesas neste mês.</div>}
           <ResponsiveContainer width="100%" height={Math.max(140, porCategoria.length * 32)}>
             <BarChart data={porCategoria.map(([nome, valor]) => ({ nome, valor }))} layout="vertical" margin={{ left: 0, right: 16, top: 0, bottom: 0 }}>

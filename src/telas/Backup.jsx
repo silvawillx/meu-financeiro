@@ -83,7 +83,7 @@ export function PainelBackup() {
 
   return (
     <div>
-      <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto, marginBottom: 14 }}>Backup e exportação</div>
+      <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto, marginBottom: 14 }}>Backup e exportação</div>
       <EspacoComprovantes />
       <Cartao style={{ padding: 18, display: "flex", flexDirection: "column", gap: 14, maxWidth: 420 }}>
         <div>
@@ -104,7 +104,7 @@ export function PainelBackup() {
           Exportação em PDF não está disponível neste ambiente — use o CSV (abre no Excel/Google Sheets) ou o backup em JSON.
         </div>
       </Cartao>
-      <Cartao style={{ padding: 18, maxWidth: 420, marginTop: 14, border: "1px solid #B4552F55" }}>
+      <Cartao style={{ padding: 18, maxWidth: 420, marginTop: 14, border: "1px solid #C2412D55" }}>
         <div style={{ fontSize: 13.5, fontWeight: 600, color: pal.texto, marginBottom: 6 }}>Recomeçar do zero</div>
         <div style={{ fontSize: 12, color: pal.textoSuave, marginBottom: 8 }}>Apaga os lançamentos para você reorganizar tudo. Baixa um backup antes e deixa você escolher o que manter.</div>
         <Botao variante="perigo" onClick={() => setRecomecando(true)}>Recomeçar do zero…</Botao>

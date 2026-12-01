@@ -2,20 +2,19 @@ import { useEffect } from "react";
 import { mesAtual, mesLabelCompleto, addMeses } from "./lib/datas.js";
 import { X, Check, ChevronLeft, ChevronRight, AlertTriangle } from "lucide-react";
 import { useApp } from "./contexto.js";
-import { VERMELHO } from "./tema.js";
+import { VERMELHO, OCRE } from "./tema.js";
 
-export function Botao({ children, onClick, variante = "primario", type = "button", style = {}, title }) {
-  const { cor, pal } = useApp();
-  const base = { display: "flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "9px 14px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", border: "1px solid transparent", transition: "opacity .15s" };
+export function Botao({ children, onClick, variante = "primario", type = "button", style = {}, title, disabled = false }) {
+  const { cor, pal, tema } = useApp();
+  const base = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 6, padding: "10px 16px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: disabled ? "not-allowed" : "pointer", border: "1px solid transparent", opacity: disabled ? 0.5 : 1 };
   const variantes = {
-    primario: { background: cor, color: "#fff" },
-    secundario: { background: "transparent", color: cor, borderColor: cor },
-    perigo: { background: "transparent", color: VERMELHO, borderColor: VERMELHO },
+    primario: tema === "escuro" ? { background: OCRE, color: "#1A1400" } : { background: cor, color: "#fff" },
+    secundario: { background: "transparent", color: pal.texto, borderColor: pal.borda },
+    perigo: { background: "transparent", color: VERMELHO, borderColor: `${VERMELHO}66` },
     fantasma: { background: "transparent", color: pal.textoSuave },
   };
   return (
-    <button type={type} title={title} onClick={onClick} style={{ ...base, ...variantes[variante], ...style }}
-      onMouseEnter={(e) => (e.currentTarget.style.opacity = 0.85)} onMouseLeave={(e) => (e.currentTarget.style.opacity = 1)}>
+    <button type={type} title={title} onClick={onClick} disabled={disabled} className={`btn-${variante}`} style={{ ...base, ...variantes[variante], ...style }}>
       {children}
     </button>
   );
@@ -23,20 +22,20 @@ export function Botao({ children, onClick, variante = "primario", type = "button
 
 export function Cartao({ children, style = {}, className = "" }) {
   const { pal } = useApp();
-  return <div className={className} style={{ background: pal.cartao, border: `1px solid ${pal.borda}`, borderRadius: 12, ...style }}>{children}</div>;
+  return <div className={className} style={{ background: pal.cartao, border: `1px solid ${pal.borda}`, borderRadius: 14, ...style }}>{children}</div>;
 }
 
 export function Campo({ label, children }) {
   const { pal } = useApp();
   return (
-    <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 12, color: pal.textoSuave }}>
+    <label style={{ display: "flex", flexDirection: "column", gap: 5, fontSize: 13, fontWeight: 500, color: pal.textoSuave }}>
       {label}
       {children}
     </label>
   );
 }
 export function estiloInput(pal) {
-  return { padding: "8px 10px", borderRadius: 8, border: `1px solid ${pal.borda}`, fontSize: 14, background: pal.cartao, color: pal.texto };
+  return { padding: "10px 12px", borderRadius: 10, border: `1px solid ${pal.borda}`, fontSize: 15, background: pal.cartao, color: pal.texto };
 }
 
 export function Modal({ titulo, onFechar, children, largura = 480 }) {
@@ -47,11 +46,12 @@ export function Modal({ titulo, onFechar, children, largura = 480 }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [onFechar]);
   return (
-    <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: 16 }} onClick={onFechar}>
-      <div className="modal-corpo" onClick={(e) => e.stopPropagation()} style={{ background: pal.cartao, borderRadius: 14, padding: 22, width: "100%", maxWidth: largura, overflowY: "auto", border: `1px solid ${pal.borda}` }}>
+    <div className="modal-fundo" onClick={onFechar}>
+      <div className="modal-corpo" role="dialog" aria-modal="true" aria-label={titulo} onClick={(e) => e.stopPropagation()}
+        style={{ background: pal.cartao, borderRadius: 20, padding: 22, width: "100%", maxWidth: largura, overflowY: "auto", border: `1px solid ${pal.borda}`, boxShadow: "0 24px 60px rgba(8,20,26,0.25)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <div className="titulo-serif" style={{ fontSize: 18, fontWeight: 600, color: pal.texto }}>{titulo}</div>
-          <button onClick={onFechar} style={{ background: "none", border: "none", cursor: "pointer", color: pal.textoSuave }}><X size={18} /></button>
+          <div className="titulo" style={{ fontSize: 20, color: pal.texto }}>{titulo}</div>
+          <button onClick={onFechar} aria-label="Fechar" style={{ background: "none", border: "none", cursor: "pointer", color: pal.textoSuave, padding: 4 }}><X size={20} /></button>
         </div>
         {children}
       </div>
@@ -79,7 +79,7 @@ export function Toast({ toast, onFechar }) {
   if (!toast) return null;
   const { msg, acao } = typeof toast === "string" ? { msg: toast, acao: null } : toast;
   return (
-    <div style={{ position: "fixed", bottom: 20, left: "50%", transform: "translateX(-50%)", background: "#1B2A4A", color: "#fff", padding: "10px 12px 10px 18px", borderRadius: 999, fontSize: 13, zIndex: 200, boxShadow: "0 4px 14px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", gap: 10 }}>
+    <div className="toast" role="status" style={{ position: "fixed", left: "50%", transform: "translateX(-50%)", background: "#0E2A35", color: "#fff", padding: "10px 12px 10px 18px", borderRadius: 999, fontSize: 13, zIndex: 200, boxShadow: "0 4px 14px rgba(0,0,0,0.2)", display: "flex", alignItems: "center", gap: 10 }}>
       <Check size={14} /> {msg}
       {acao && (
         <button
@@ -114,7 +114,7 @@ export function NavegadorMes({ compacto = false }) {
         <ChevronLeft size={18} />
       </button>
       <div style={{ minWidth: compacto ? 90 : 140, textAlign: "center" }}>
-        <div className="titulo-serif" style={{ fontSize: compacto ? 14 : 17, fontWeight: 600, color: pal.texto, textTransform: "capitalize", lineHeight: 1.1 }}>
+        <div className="titulo" style={{ fontSize: compacto ? 14 : 17, fontWeight: 600, color: pal.texto, textTransform: "capitalize", lineHeight: 1.1 }}>
           {mesLabelCompleto(mesSelecionado)}
         </div>
         {!ehMesAtual && (
@@ -133,15 +133,13 @@ export function NavegadorMes({ compacto = false }) {
 export function CardMetrica({ icone: Icone, label, valor, cor, sub }) {
   const { pal } = useApp();
   return (
-    <Cartao style={{ padding: 16, minWidth: 0 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-        <div style={{ width: 28, height: 28, borderRadius: 7, background: `${cor}1A`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icone size={15} color={cor} />
-        </div>
-        <div style={{ fontSize: 11.5, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em" }}>{label}</div>
+    <Cartao style={{ padding: "14px 16px", minWidth: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: pal.textoSuave }}>
+        {Icone && <Icone size={14} color={cor} aria-hidden="true" />}
+        {label}
       </div>
-      <div className="num-tab kpi-valor" style={{ fontSize: 21, fontWeight: 600, color: pal.texto }}>{valor}</div>
-      {sub && <div style={{ fontSize: 11.5, color: pal.textoSuave, marginTop: 3 }}>{sub}</div>}
+      <div className="num-tab kpi-valor" style={{ fontSize: 24, fontWeight: 600, color: pal.texto, marginTop: 4 }}>{valor}</div>
+      {sub && <div style={{ fontSize: 12, color: pal.textoSuave, marginTop: 2 }}>{sub}</div>}
     </Cartao>
   );
 }

@@ -39,7 +39,7 @@ export default function Recomecar({ onFechar }) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-          <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em" }}>O que manter</div>
+          <div style={{ fontSize: 12, color: pal.textoSuave }}>O que manter</div>
           {opcao("contasCartoes", `Contas e cartões (${contas.length} conta(s), ${cartoes.length} cartão(ões))`, "Se desmarcar, fica só uma 'Conta principal' e nenhum cartão.")}
           {opcao("recorrentes", `Recorrentes (${recorrentes.length})`, "Os lançamentos deste mês são criados de novo.")}
           {opcao("metas", "Reserva (metas de economia) e investimentos", "Se desmarcar, são apagados.")}
@@ -48,7 +48,7 @@ export default function Recomecar({ onFechar }) {
 
         {manter.contasCartoes && ativas.length > 0 && (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <div style={{ fontSize: 12, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.03em" }}>Quanto você tem hoje em cada conta?</div>
+            <div style={{ fontSize: 12, color: pal.textoSuave }}>Quanto você tem hoje em cada conta?</div>
             {ativas.map((c) => (
               <Campo key={c.id} label={`${c.nome} (hoje o app mostra ${formatarMoeda(saldoConta(lancamentos, c, { cartoes }))})`}>
                 <input type="text" inputMode="decimal" className="num-tab" value={saldos[c.id] ?? ""} onChange={(e) => setSaldos({ ...saldos, [c.id]: e.target.value })} style={estiloInput(pal)} />
@@ -63,7 +63,7 @@ export default function Recomecar({ onFechar }) {
         </Campo>
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
           <Botao variante="fantasma" onClick={onFechar}>Cancelar</Botao>
-          <button type="submit" disabled={!pronto} style={{ padding: "9px 14px", borderRadius: 8, border: 0, background: pronto ? "#B4552F" : pal.borda, color: "#fff", fontSize: 13, fontWeight: 600, cursor: pronto ? "pointer" : "not-allowed" }}>
+          <button type="submit" disabled={!pronto} style={{ padding: "9px 14px", borderRadius: 8, border: 0, background: pronto ? "#C2412D" : pal.borda, color: "#fff", fontSize: 13, fontWeight: 600, cursor: pronto ? "pointer" : "not-allowed" }}>
             Baixar backup e recomeçar
           </button>
         </div>

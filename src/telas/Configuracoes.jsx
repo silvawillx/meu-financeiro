@@ -4,7 +4,7 @@ import { useApp } from "../contexto.js";
 import { VERMELHO } from "../tema.js";
 import { Botao, Cartao, estiloInput, Confirmacao } from "../ui.jsx";
 
-export const CORES_DISPONIVEIS = ["#1B2A4A", "#3E6F5C", "#8A3E5C", "#2F5D8A", "#8A5A2F", "#6B4E9C"];
+export const CORES_DISPONIVEIS = ["#0E2A35", "#17795A", "#2D5BA8", "#7A4A8C", "#A35F00", "#C2412D"];
 
 
 export function GerenciadorCategorias({ tipo }) {
@@ -70,7 +70,7 @@ export function PainelConfiguracoes() {
 
   return (
     <div>
-      <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto, marginBottom: 14 }}>Configurações</div>
+      <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto, marginBottom: 14 }}>Configurações</div>
       <Cartao style={{ padding: 18, maxWidth: 420, display: "flex", flexDirection: "column", gap: 18, marginBottom: 16 }}>
         <div>
           <div style={{ fontSize: 13, fontWeight: 600, color: pal.texto, marginBottom: 8 }}>Tema</div>

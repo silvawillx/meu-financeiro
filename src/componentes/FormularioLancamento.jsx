@@ -254,7 +254,7 @@ export function FormularioLancamento({ inicial, onSalvar, onFechar, modoDuplicar
       </div>
 
       {avisoDuplicata && (
-        <div className="span-2" style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 12.5, color: "#C98A3A", background: "#C98A3A1A", padding: "10px 12px", borderRadius: 8 }}>
+        <div className="span-2" style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 12.5, color: "#A35F00", background: "#A35F001A", padding: "10px 12px", borderRadius: 8 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <AlertTriangle size={14} /> Já existe um lançamento parecido nessa data, com a mesma descrição e valor. Duplicado sem querer?
           </div>
@@ -266,7 +266,7 @@ export function FormularioLancamento({ inicial, onSalvar, onFechar, modoDuplicar
       )}
 
       {erroForm && (
-        <div className="span-2" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: VERMELHO, background: "#B4552F1A", padding: "8px 10px", borderRadius: 8 }}>
+        <div className="span-2" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: VERMELHO, background: "#C2412D1A", padding: "8px 10px", borderRadius: 8 }}>
           <AlertTriangle size={14} /> {erroForm}
         </div>
       )}
@@ -320,12 +320,12 @@ export function SimuladorParcelamento({ valorTotal, qtdParcelas, dataInicial, on
           <YAxis type="category" dataKey="mes" width={60} tick={{ fontSize: 11, fill: pal.texto }} axisLine={false} tickLine={false} />
           <Tooltip formatter={(v) => formatarMoeda(v)} />
           <Bar dataKey="jaComprometido" stackId="a" fill={pal.borda} radius={[0, 0, 0, 0]} barSize={16} />
-          <Bar dataKey="estaParcela" stackId="a" fill="#C98A3A" radius={[0, 6, 6, 0]} barSize={16} name="Essa parcela" />
+          <Bar dataKey="estaParcela" stackId="a" fill="#A35F00" radius={[0, 6, 6, 0]} barSize={16} name="Essa parcela" />
         </BarChart>
       </ResponsiveContainer>
       <div style={{ display: "flex", gap: 14, fontSize: 11.5, color: pal.textoSuave, marginTop: 8 }}>
         <span><span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: pal.borda, marginRight: 4 }} />Já comprometido</span>
-        <span><span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: "#C98A3A", marginRight: 4 }} />Essa parcela nova</span>
+        <span><span style={{ display: "inline-block", width: 8, height: 8, borderRadius: 2, background: "#A35F00", marginRight: 4 }} />Essa parcela nova</span>
       </div>
     </Modal>
   );

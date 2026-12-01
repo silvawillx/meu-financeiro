@@ -30,7 +30,7 @@ export function Sidebar({ paginaAtiva, onNavegar, aberta, onFechar }) {
           <div style={{ width: 34, height: 34, borderRadius: 9, background: cor, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
             <Wallet size={17} color="#fff" />
           </div>
-          <div className="titulo-serif" style={{ fontSize: 15, fontWeight: 600, color: pal.texto, lineHeight: 1.15 }}>Meu Financeiro</div>
+          <div className="titulo" style={{ fontSize: 15, fontWeight: 600, color: pal.texto, lineHeight: 1.15 }}>Meu Financeiro</div>
         </div>
         {ITENS_MENU.map((item) => {
           const Icone = item.icone;

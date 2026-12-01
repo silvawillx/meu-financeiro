@@ -67,7 +67,7 @@ export function PainelDividas() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6, flexWrap: "wrap", gap: 8 }}>
-        <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Dívidas por credor</div>
+        <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Dívidas por credor</div>
         <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, color: pal.textoSuave, cursor: "pointer" }}>
           <input type="checkbox" checked={mostrarQuitadas} onChange={(e) => setMostrarQuitadas(e.target.checked)} /> Mostrar quitadas
         </label>
@@ -76,7 +76,7 @@ export function PainelDividas() {
         Total geral em aberto: <strong className="num-tab" style={{ color: pal.texto }}>{formatarMoeda(totalGeralDevido)}</strong>
       </div>
 
-      <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>Parcelamentos</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 8 }}>Parcelamentos</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(240px,1fr))", gap: 14, marginBottom: 24 }}>
         {parcelamentos.length === 0 && <div style={{ fontSize: 13, color: pal.textoSuave }}>Nenhum parcelamento em andamento.</div>}
         {parcelamentos.map((d) => (
@@ -95,7 +95,7 @@ export function PainelDividas() {
         ))}
       </div>
 
-      <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.04em", marginBottom: 8 }}>Outras pendências (sem parcelamento)</div>
+      <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, marginBottom: 8 }}>Outras pendências (sem parcelamento)</div>
       <Cartao style={{ overflow: "hidden" }}>
         {pendenciasAvulsas.length === 0 ? (
           <div style={{ padding: 24, fontSize: 13, color: pal.textoSuave }}>Nenhuma pendência avulsa marcada como "A pagar".</div>
@@ -112,7 +112,7 @@ export function PainelDividas() {
 
       {emprestimos.length > 0 && (
         <>
-          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, textTransform: "uppercase", letterSpacing: "0.04em", margin: "24px 0 8px" }}>Quem me deve</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: pal.textoSuave, margin: "24px 0 8px" }}>Quem me deve</div>
           <Cartao style={{ overflow: "hidden" }}>
             {emprestimos.map((m, i) => (
               <div key={m.nome} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", borderTop: i === 0 ? "none" : `1px solid ${pal.bordaSuave}` }}>

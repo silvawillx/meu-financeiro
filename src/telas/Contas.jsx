@@ -12,7 +12,7 @@ export function PainelContas() {
   const { contas, lancamentos, cartoes, adicionarConta, editarConta, excluirConta, definirContaPadrao, arquivarConta, adicionarTransferencia, ajustarSaldoConta, pal, cor } = useApp();
   const [modalAberto, setModalAberto] = useState(false);
   const [editando, setEditando] = useState(null);
-  const [novo, setNovo] = useState({ nome: "", tipo: "conta", saldoInicial: "", cor: "#1B2A4A", saldoMinimo: "", padrao: false });
+  const [novo, setNovo] = useState({ nome: "", tipo: "conta", saldoInicial: "", cor: "#0E2A35", saldoMinimo: "", padrao: false });
   const [excluirId, setExcluirId] = useState(null);
   const [mostrarArquivadas, setMostrarArquivadas] = useState(false);
   const [extratoAberto, setExtratoAberto] = useState(null);
@@ -24,7 +24,7 @@ export function PainelContas() {
 
   const qtdLancamentosVinculados = (contaId) => lancamentos.filter((l) => l.contaId === contaId).length;
 
-  const abrirNovo = () => { setEditando(null); setNovo({ nome: "", tipo: "conta", saldoInicial: "", cor: "#1B2A4A", saldoMinimo: "", padrao: contas.length === 0 }); setModalAberto(true); };
+  const abrirNovo = () => { setEditando(null); setNovo({ nome: "", tipo: "conta", saldoInicial: "", cor: "#0E2A35", saldoMinimo: "", padrao: contas.length === 0 }); setModalAberto(true); };
   const abrirEdicao = (c) => { setEditando(c); setNovo({ nome: c.nome, tipo: c.tipo, saldoInicial: String(c.saldoInicial ?? ""), cor: c.cor, saldoMinimo: String(c.saldoMinimo ?? ""), padrao: !!c.padrao }); setModalAberto(true); };
 
   const submeter = (e) => {
@@ -46,7 +46,7 @@ export function PainelContas() {
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 6, flexWrap: "wrap", gap: 10 }}>
-        <div className="titulo-serif" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Suas contas</div>
+        <div className="titulo" style={{ fontSize: 16, fontWeight: 600, color: pal.texto }}>Suas contas</div>
         <div style={{ display: "flex", gap: 8 }}>
           {contas.length >= 2 && <Botao variante="secundario" onClick={() => setTransferenciaAberta(true)}>Transferir entre contas</Botao>}
           <Botao onClick={abrirNovo}><Plus size={15} /> Nova conta</Botao>
@@ -167,13 +167,13 @@ export function ExtratoConta({ conta, onFechar }) {
     <Modal titulo={`Extrato — ${conta.nome}`} onFechar={onFechar} largura={520}>
       {evolucaoMensal.length > 1 && (
         <div style={{ marginBottom: 16 }}>
-          <div style={{ fontSize: 11, color: pal.textoSuave, textTransform: "uppercase", marginBottom: 6 }}>Evolução do saldo</div>
+          <div style={{ fontSize: 11, color: pal.textoSuave, marginBottom: 6 }}>Evolução do saldo</div>
           <ResponsiveContainer width="100%" height={120}>
             <LineChart data={evolucaoMensal}>
               <XAxis dataKey="mes" tick={{ fontSize: 10, fill: pal.textoSuave }} axisLine={false} tickLine={false} />
               <YAxis hide />
               <Tooltip formatter={(v) => formatarMoeda(v)} />
-              <Line type="monotone" dataKey="saldo" stroke={conta.cor || "#1B2A4A"} strokeWidth={2} dot={{ r: 3 }} />
+              <Line type="monotone" dataKey="saldo" stroke={conta.cor || "#0E2A35"} strokeWidth={2} dot={{ r: 3 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -262,7 +262,7 @@ export function ModalConferenciaSaldo({ conta, saldoCalculado, onFechar, onAjust
       </div>
       <Campo label="Saldo real (extrato do banco)"><input type="text" inputMode="decimal" autoFocus value={saldoReal} onChange={(e) => setSaldoReal(e.target.value)} className="num-tab" style={estiloInput(pal)} /></Campo>
       {diferenca !== null && (
-        <div style={{ marginTop: 14, padding: "10px 12px", borderRadius: 8, background: diferenca === 0 ? "#3E6F5C1A" : "#C98A3A1A", fontSize: 13 }}>
+        <div style={{ marginTop: 14, padding: "10px 12px", borderRadius: 8, background: diferenca === 0 ? "#17795A1A" : "#A35F001A", fontSize: 13 }}>
           {diferenca === 0 ? (
             <span style={{ color: VERDE }}>✓ Está batendo certinho!</span>
           ) : (

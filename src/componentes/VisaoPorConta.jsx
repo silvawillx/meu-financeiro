@@ -72,7 +72,7 @@ export default function VisaoPorConta({ lista, onEditar }) {
                           <span style={{ flex: 1, minWidth: 0, fontSize: 12.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                             {l.descricao}{l.parcelaInfo ? ` (${l.parcelaInfo.atual}/${l.parcelaInfo.total})` : ""}
                           </span>
-                          {l.status === "A pagar" && <span className="badge" style={{ background: "#C98A3A22", color: "#C98A3A" }}>a pagar</span>}
+                          {l.status === "A pagar" && <span className="badge" style={{ background: "#A35F0022", color: "#A35F00" }}>a pagar</span>}
                           <span className="num-tab" style={{ fontSize: 12.5 }}>{formatarMoeda(l.valor)}</span>
                         </button>
                       ))}

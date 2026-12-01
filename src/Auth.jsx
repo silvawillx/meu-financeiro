@@ -15,7 +15,7 @@ function AvisoOffline() {
   }, []);
   if (online) return null;
   return (
-    <div role="status" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, padding: "calc(6px + env(safe-area-inset-top)) 12px 6px", background: "#B3261E", color: "#fff", fontSize: 12.5, textAlign: "center", fontFamily: "Inter, sans-serif" }}>
+    <div role="status" style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, padding: "calc(6px + env(safe-area-inset-top)) 12px 6px", background: "#B3261E", color: "#fff", fontSize: 12.5, textAlign: "center", fontFamily: "'IBM Plex Sans', sans-serif" }}>
       Sem internet — você pode consultar, mas alterações não serão salvas.
     </div>
   );
@@ -46,11 +46,11 @@ function AvisoSincronizacao() {
     };
   }, []);
 
-  const botao = { padding: "9px 14px", borderRadius: 8, border: 0, background: "#1B2A4A", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer" };
+  const botao = { padding: "9px 14px", borderRadius: 8, border: 0, background: "#0E2A35", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer" };
   if (conflito) {
     return (
-      <div role="alertdialog" style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(0,0,0,.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: "Inter, sans-serif" }}>
-        <div style={{ background: "#fff", color: "#1B2A4A", borderRadius: 14, padding: 22, maxWidth: 380 }}>
+      <div role="alertdialog" style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(0,0,0,.55)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, fontFamily: "'IBM Plex Sans', sans-serif" }}>
+        <div style={{ background: "#fff", color: "#0E2A35", borderRadius: 14, padding: 22, maxWidth: 380 }}>
           <div style={{ fontSize: 17, fontWeight: 600, marginBottom: 8 }}>Seus dados mudaram em outro aparelho</div>
           <p style={{ fontSize: 14, lineHeight: 1.45, margin: "0 0 14px" }}>
             Outro aparelho salvou dados mais novos. Para não apagar o que foi feito lá, <strong>a sua última alteração não foi salva</strong>.
@@ -63,9 +63,9 @@ function AvisoSincronizacao() {
   }
   if (novidade) {
     return (
-      <div role="status" style={{ position: "fixed", left: 12, right: 12, bottom: "calc(84px + env(safe-area-inset-bottom))", zIndex: 1000, background: "#1B2A4A", color: "#fff", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, fontFamily: "Inter, sans-serif", boxShadow: "0 4px 14px rgba(0,0,0,.25)" }}>
+      <div role="status" style={{ position: "fixed", left: 12, right: 12, bottom: "calc(84px + env(safe-area-inset-bottom))", zIndex: 1000, background: "#0E2A35", color: "#fff", borderRadius: 10, padding: "10px 14px", display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, fontFamily: "'IBM Plex Sans', sans-serif", boxShadow: "0 4px 14px rgba(0,0,0,.25)" }}>
         <span style={{ flex: 1 }}>Há dados novos salvos em outro aparelho.</span>
-        <button onClick={() => window.location.reload()} style={{ ...botao, background: "#fff", color: "#1B2A4A", padding: "6px 12px" }}>Atualizar</button>
+        <button onClick={() => window.location.reload()} style={{ ...botao, background: "#fff", color: "#0E2A35", padding: "6px 12px" }}>Atualizar</button>
       </div>
     );
   }
@@ -117,7 +117,7 @@ export default function Auth({ children }) {
     aoTerSessao(data.session);
   };
 
-  const caixa = { minHeight: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, background: "#F7F5F0", fontFamily: "Inter, sans-serif", color: "#1B2A4A" };
+  const caixa = { minHeight: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, background: "#EDF1F2", fontFamily: "'IBM Plex Sans', sans-serif", color: "#0E2A35" };
   const input = { width: "100%", padding: "11px 12px", fontSize: 16, border: "1px solid #D9D4C7", borderRadius: 8, marginBottom: 10, background: "#fff" };
 
   if (estado === "pronto") return <>{children}<AvisoOffline /><AvisoSincronizacao /></>;
@@ -128,7 +128,7 @@ export default function Auth({ children }) {
         <div style={{ maxWidth: 340, textAlign: "center" }}>
           <p>Não consegui carregar seus dados.</p>
           <p style={{ fontSize: 12, color: "#8A5A5A" }}>{erroCarga}</p>
-          <button onClick={() => window.location.reload()} style={{ ...input, cursor: "pointer", background: "#1B2A4A", color: "#fff", border: 0 }}>Tentar de novo</button>
+          <button onClick={() => window.location.reload()} style={{ ...input, cursor: "pointer", background: "#0E2A35", color: "#fff", border: 0 }}>Tentar de novo</button>
           <button onClick={() => supabase.auth.signOut()} style={{ ...input, cursor: "pointer" }}>Sair</button>
         </div>
       </div>
@@ -138,12 +138,12 @@ export default function Auth({ children }) {
   return (
     <div style={caixa}>
       <form onSubmit={entrar} style={{ width: "100%", maxWidth: 340 }}>
-        <h1 style={{ fontFamily: "Fraunces, serif", fontSize: 26, margin: "0 0 4px" }}>Meu Financeiro</h1>
+        <h1 style={{ fontFamily: "'Bricolage Grotesque', sans-serif", fontWeight: 700, fontSize: 30, margin: "0 0 4px" }}>Meu Financeiro</h1>
         <p style={{ margin: "0 0 18px", fontSize: 13, color: "#6B6459" }}>Entre para ver suas finanças.</p>
         <input type="email" autoComplete="username" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} required style={input} />
         <input type="password" autoComplete="current-password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} required style={input} />
         <div style={{ minHeight: 18, fontSize: 12.5, color: "#B3261E", marginBottom: 8 }}>{erro}</div>
-        <button type="submit" disabled={enviando} style={{ ...input, marginBottom: 0, cursor: "pointer", background: "#1B2A4A", color: "#fff", border: 0, fontWeight: 600 }}>
+        <button type="submit" disabled={enviando} style={{ ...input, marginBottom: 0, cursor: "pointer", background: "#0E2A35", color: "#fff", border: 0, fontWeight: 600 }}>
           {enviando ? "Entrando..." : "Entrar"}
         </button>
       </form>
